@@ -1,0 +1,74 @@
+# ───────────────────────────────────────────────────────────
+# Personal projects / content — NOT part of the editing stack
+# ───────────────────────────────────────────────────────────
+/Drone/
+/damn-intelligent-robotics/
+/Assets/
+/air-reel/
+/air-enhanced/
+/saved-videos/
+/tools/
+
+# ── Secrets ──
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.token
+secrets*
+
+# ── Media (no personal videos/audio/renders) ──
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.mp3
+*.aac
+*.flac
+*.m4a
+
+# ── Python ──
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# ── Node ──
+node_modules/
+.next/
+dist/
+build/
+.turbo/
+
+# ── Models / large binaries ──
+*.onnx
+*.onnx.json
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.gguf
+*.zip
+*.tar
+*.tar.gz
+
+# ── Renders / outputs / caches / derived ──
+out/
+output/
+data/generations/
+data/
+.cache/
+**/transcripts/
+*.srt
+*.ass
+
+# ── OS / editor ──
+.DS_Store
+Thumbs.db
+*.log
