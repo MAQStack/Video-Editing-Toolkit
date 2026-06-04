@@ -73,17 +73,23 @@ My Works/
 ├── voicebox/               # cloned TTS app (Docker)
 │   ├── docker-compose.yml
 │   └── Dockerfile          # (patched — see Troubleshooting)
-├── remotion-video/         # one animation slot (Remotion); engine chosen per
-│   ├── src/*.tsx           #   animation — see §7 (HyperFrames/Remotion/Manim/PIL)
-│   └── out/*.mov           # rendered alpha overlays → composited via EDL
-└── <project>/              # a per-project working folder
-    └── edit/
-        ├── edl.json            # the edit decision list
-        ├── takes_packed.md     # phrase-level transcript (editor reads this)
-        ├── <clip>.mp4          # footage (optionally + voiceover)
-        ├── <voiceover>.wav     # generated voiceover
-        ├── master.srt          # generated subtitles
-        └── transcripts/*.json  # faster-whisper output (word-level)
+├── remotion-video/         # legacy/example Remotion project — NOT where new
+│   └── …                   #   animations go. See §7: build slots per-project.
+└── <project>/              # a per-project working folder (all real work lives here)
+    ├── edit/
+    │   ├── edl.json            # the edit decision list
+    │   ├── takes_packed.md     # phrase-level transcript (editor reads this)
+    │   ├── <clip>.mp4          # footage (optionally + voiceover)
+    │   ├── <voiceover>.wav     # generated voiceover
+    │   ├── master.srt          # generated subtitles
+    │   └── transcripts/*.json  # faster-whisper output (word-level)
+    └── slots/                  # one isolated dir PER animation (engine per slot)
+        ├── <anim-a>/           #   e.g. PIL / Remotion / HyperFrames / Manim
+        └── <anim-b>/           #   each renders an overlay → composited by render.py
+
+> **Animations are built inside the project's `slots/`, never in the shared
+> `remotion-video/` directory** (see §7). `remotion-video/` is only a historical
+> example and is not part of the standard flow.
 ```
 
 ---
@@ -299,8 +305,10 @@ on top).
 
 - **One sub-agent per animation, spawned in parallel** via the `Agent` tool
   (Hard Rule #10 — never sequential). Total wall time ≈ the slowest slot.
-- Each slot is **self-contained in its own directory**; the engine is installed
-  **lazily on first use**, never globally and never at the video-use repo root:
+- Each slot is **self-contained in its own directory under the project**
+  (`<project>/slots/<animation>/`) — **not** the shared `remotion-video/` repo and
+  **not** the video-use repo root. The engine is installed **lazily on first use**,
+  never globally:
   - HyperFrames → `npx --yes hyperframes …` inside the slot dir.
   - Remotion → `npx create-video@latest` (or a project-local install) in the slot dir.
   - Manim → the `skills/manim-video` sub-skill.

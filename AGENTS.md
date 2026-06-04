@@ -137,7 +137,13 @@ first use, never globally.
 | **PIL** | Static or simple frame-built overlays, lower-thirds, badges. | `video-use` Python deps |
 
 Each slot renders to a clip/overlay (transparent `.mov`/WebM, or keyed at
-composite). `render.py` then composites it via the EDL `overlays` field.
+composite). **`render.py` (video-use) composites it via the EDL `overlays`
+field** — that is the pipeline. Build each slot in `<project>/slots/<animation>/`.
+
+> **Do NOT build animations in the shared `remotion-video/` directory.** It is a
+> legacy example only. All overlays go through **video-use**: render a slot →
+> reference it in `edl.json` → composite with `render.py`. Use Remotion only as
+> one *engine choice inside an isolated slot dir*, never the `remotion-video` repo.
 
 **Transparent Remotion export** (direct ProRes drops alpha in v4.0.469 — use PNG
 sequence):
@@ -251,6 +257,8 @@ For a simple cut-only video (no VO), skip steps 1–2.
 - ❌ Don't use voicebox `/transcribe` for editing (no timestamps).
 - ❌ Don't single-pass loudnorm, don't boost-then-normalize.
 - ❌ Don't default to Remotion — choose the animation engine per slot.
+- ❌ Don't build animations in the shared `remotion-video/` dir — use
+  `<project>/slots/` + `render.py` (the video-use pipeline).
 - ❌ Don't cut inside words or skip cut-edge padding.
 - ❌ Don't re-transcribe a source whose file hasn't changed.
 
@@ -267,7 +275,9 @@ video-use/           ← the editor. READ video-use/SKILL.md — it governs edit
   helpers/*.py         transcribe · tts · render · grade · pack_transcripts · timeline_view
   skills/manim-video/  manim animation sub-skill
 voicebox/            ← local TTS server (Docker). docker compose up -d
-remotion-video/      ← one animation slot (Remotion); engines are per-animation
+remotion-video/      ← LEGACY example only. Do not build here.
+<project>/slots/     ← where animations actually go (one isolated dir per anim,
+                       engine per slot), composited by video-use's render.py
 ```
 
 **First action when you get this folder:** read `README.md` + `video-use/SKILL.md`,
